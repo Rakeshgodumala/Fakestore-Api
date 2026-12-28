@@ -4,7 +4,7 @@ A responsive, beginner-friendly e-commerce web application built with **React.js
 
 ## Live Demo
 
-**[https://rakeshgodumala.github.io/Fakestore-Api-Shopping-Site](https://rakeshgodumala.github.io/Fakestore-Api-Shopping-Site)**
+**[https://rakeshgodumala.github.io/Fakestore-Api](https://rakeshgodumala.github.io/Fakestore-Api)**
 
 ---
 
@@ -78,8 +78,8 @@ No Redux is required for this project size.
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/Rakeshgodumala/Fakestore-Api-Shopping-Site.git
-   cd Fakestore-Api-Shopping-Site
+   git clone https://github.com/Rakeshgodumala/Fakestore-Api.git
+   cd Fakestore-Api
    ```
 
 2. **Install dependencies**

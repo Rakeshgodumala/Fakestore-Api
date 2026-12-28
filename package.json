@@ -2,7 +2,7 @@
   "name": "shopping",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://rakeshgodumala.github.io/Fakestore-Api-Shopping-Site",
+  "homepage": "https://rakeshgodumala.github.io/Fakestore-Api",
   "dependencies": {
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
