@@ -26,6 +26,7 @@ Thumbs.db
 
 # backup/archive files
 *.zip
+*.pdf
 
 # logs
 npm-debug.log*

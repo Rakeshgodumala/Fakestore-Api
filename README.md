@@ -1,300 +1,118 @@
-# 🛍️ FakeStore API Shopping Site
+# ShopEase — React E-Commerce Storefront
 
-A responsive **e-commerce shopping application** built using **React.js**, **Bootstrap**, and the **Fake Store API**.
+A responsive, beginner-friendly e-commerce web application built with **React.js** and **Bootstrap 5**, powered by the public [FakeStore API](https://fakestoreapi.com/). All prices are converted and displayed in **Indian Rupees (₹)**.
 
-The application allows users to browse products, view product details, add products to a shopping cart, and manage their cart through a simple and responsive user interface.
+## Live Demo
 
-## 🚀 Features
+**[https://rakeshgodumala.github.io/Fakestore-Api-Shopping-Site](https://rakeshgodumala.github.io/Fakestore-Api-Shopping-Site)**
 
-* 🛍️ Browse products from the Fake Store API
-* 🔍 View detailed product information
-* 🛒 Add products to shopping cart
-* ➕ Increase product quantity
-* ➖ Decrease product quantity
-* 📱 Responsive design for desktop, tablet, and mobile
-* 🎨 Bootstrap-based user interface
-* ⚡ React component-based architecture
-* 🔄 Fetch product data using REST API
-* 🧭 Client-side navigation using React Router
+---
 
-## 🛠️ Tech Stack
+## Features
 
-### Frontend
+- **Landing Page (`HomeView`)** — Hero banner with quick stats, trust highlights, Shop by Category cards, Top Rated Picks, and promo banner.
+- **API Integration & States** — Fetches products and categories concurrently with `Promise.all`, displays animated **loading skeletons**, and shows a friendly **error alert with Retry** on failure.
+- **Debounced Search** — Real-time product search with a 400ms debounce using `useEffect` + `clearTimeout`.
+- **Filtering & Sorting** — Category dropdown, **multiple category checkboxes**, **max price slider (₹1,000 – ₹85,000)**, sorting (Featured, Price Low → High, Price High → Low, Highest Rated), and Reset button.
+- **Product Details Page** — Larger product image, category badge, full description, rating, quantity selector, Add to Cart, Wishlist, and Compare actions.
+- **Shopping Cart & `localStorage` Persistence** — Add items, increase/decrease quantity (`+`/`-`), remove items, clear cart, and keep cart data saved after page refresh.
+- **Wishlist** — Save favorite products, persisted in `localStorage`, with one-click Move to Cart or Remove.
+- **Product Comparison** — Compare up to **3 products side by side** in a responsive comparison table (image, price, category, rating, description, Add to Cart).
+- **Coupons & Shipping Calculation**:
+  - `SAVE10` — 10% off subtotal
+  - `WELCOME20` — 20% off subtotal
+  - `FLAT500` — ₹500 instant off
+  - **Free shipping** on orders above **₹2,000** (otherwise **₹99**)
+- **Checkout Form with Validation** — Inline Bootstrap validation for name, email, address, city, PIN/ZIP code, payment method (demo), and **strict digits-only 10-digit phone number input**, followed by an order confirmation screen with a generated order ID.
+- **Toast Notifications** — Clean bottom-right feedback messages instead of browser `alert()` popups.
+- **INR Currency Conversion** — Helper utility converts FakeStore API USD prices into Indian Rupees (`₹`) formatted with `toLocaleString("en-IN")`.
 
-* **React.js**
-* **JavaScript (ES6+)**
-* **HTML5**
-* **CSS3**
-* **Bootstrap**
-* **React Router**
+---
 
-### API
+## Tech Stack
 
-* **Fake Store API**
-* REST API
-* JSON
+- **Frontend:** React 18 (functional components, `useState`, `useEffect`)
+- **UI & Styling:** Bootstrap 5, Bootstrap Icons, custom CSS
+- **API:** [FakeStore API](https://fakestoreapi.com/) (public REST API)
+- **Storage:** Browser `localStorage` (Cart & Wishlist persistence)
+- **Deployment:** GitHub Pages (`gh-pages`)
 
-### Development Tools
+---
 
-* **Visual Studio Code**
-* **Git**
-* **GitHub**
-* **npm**
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
-Fakestore-Api-Shopping-Site/
-│
-├── public/
-│   ├── index.html
-│   └── ...
-│
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── App.js
-│   ├── App.css
-│   └── index.js
-│
-├── .gitignore
-├── package.json
-├── package-lock.json
-└── README.md
+src/
+├── components/
+│   ├── CartView.js        # Shopping cart, quantity controls, coupons & totals
+│   ├── CheckoutView.js    # Checkout form validation & order confirmation
+│   ├── CompareView.js     # Side-by-side comparison table (up to 3 products)
+│   ├── FilterSidebar.js   # Category dropdown, checkboxes, price slider & sort
+│   ├── Footer.js          # Multi-column footer with links & active coupons
+│   ├── HomeView.js        # Landing page with hero, categories & top picks
+│   ├── Navbar.js          # Sticky navbar with search & live badge counts
+│   ├── ProductCard.js     # Reusable product card with wishlist & compare
+│   ├── ProductDetail.js   # Individual product details & quantity picker
+│   ├── SkeletonGrid.js    # Animated loading placeholder grid
+│   └── WishlistView.js    # Saved wishlist items with Move to Cart
+├── utils/
+│   └── currency.js        # USD to INR (₹) conversion & formatting helpers
+├── FakestoreShopping.js   # Main component (state, API calls, filters, routing)
+├── index.css              # Custom storefront styles & animations
+└── index.js               # React root entry point (loads Bootstrap CSS/Icons)
 ```
 
-> The exact folder structure may vary depending on the current implementation.
+---
 
-## 🌐 Fake Store API
+## Hooks Used
 
-This project uses the **Fake Store API** to retrieve product information dynamically.
+To keep the codebase simple and easy to understand, the entire app uses only two React hooks:
+- **`useState`** — Manages products, categories, loading/error states, active view, filters, cart, wishlist, compare list, coupon, toast messages, and checkout form data/errors.
+- **`useEffect`** — Handles initial API fetching, saving cart & wishlist to `localStorage`, and debouncing search input with cleanup.
 
-The API provides product data such as:
+No Redux is required for this project size.
 
-* Product name
-* Price
-* Description
-* Category
-* Product image
-* Rating
+---
 
-Example endpoint:
+## Getting Started Locally
 
-```text
-https://fakestoreapi.com/products
-```
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Rakeshgodumala/Fakestore-Api-Shopping-Site.git
+   cd Fakestore-Api-Shopping-Site
+   ```
 
-## 💻 Getting Started
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-Follow the steps below to run the project locally.
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Prerequisites
+---
 
-Make sure you have the following installed:
-
-* **Node.js** — v14 or later
-* **npm** — v6 or later
-* **Git**
-
-## 📥 Installation
-
-### 1. Clone the repository
+## Deployment (GitHub Pages)
 
 ```bash
-git clone https://github.com/Rakeshgodumala/Fakestore-Api-Shopping-Site.git
+npm run deploy
 ```
 
-Navigate to the project directory:
+This runs `npm run build` automatically (`predeploy`) and publishes the `build/` folder to the `gh-pages` branch.
 
-```bash
-cd Fakestore-Api-Shopping-Site
-```
+---
 
-### 2. Install dependencies
+## Limitations & Future Improvements
 
-```bash
-npm install
-```
+- This is a **frontend-only demo** using the public FakeStore API—coupons, checkout, and order IDs are simulated on the client side.
+- Planned full-stack upgrades: Node.js + Express backend with MongoDB/PostgreSQL, JWT user authentication, server-side coupon/order validation, and automated unit tests.
 
-## ▶️ Run the Application
+---
 
-Start the React development server:
+## Author
 
-```bash
-npm start
-```
-
-The application will run at:
-
-```text
-http://localhost:3000
-```
-
-Open the URL in your browser to view the application.
-
-The page automatically reloads when you make changes to the source code.
-
-## 🛒 Application Flow
-
-```text
-                    FakeStore Shopping Site
-                              │
-                              ▼
-                         Product List
-                              │
-                    ┌─────────┴─────────┐
-                    ▼                   ▼
-              Product Details        Add to Cart
-                                        │
-                                        ▼
-                                  Shopping Cart
-                                        │
-                              ┌─────────┼─────────┐
-                              ▼         ▼         ▼
-                           Increase  Decrease   Remove
-                              │         │         │
-                              └─────────┼─────────┘
-                                        ▼
-                                   Cart Total
-```
-
-## 📱 Responsive Design
-
-The application uses **Bootstrap** to provide a responsive and mobile-friendly interface.
-
-It is designed to work across:
-
-* 💻 Desktop
-* 📱 Mobile
-* 📟 Tablet
-
-## 🔄 API Integration
-
-Product information is retrieved dynamically from the Fake Store API.
-
-Example:
-
-```javascript
-fetch("https://fakestoreapi.com/products")
-  .then((response) => response.json())
-  .then((data) => {
-    console.log(data);
-  });
-```
-
-The API response is then displayed through reusable React components.
-
-## 🧩 React Concepts Used
-
-This project demonstrates practical React.js concepts including:
-
-* Functional Components
-* JSX
-* Props
-* State Management
-* React Hooks
-* `useState`
-* `useEffect`
-* Event Handling
-* Conditional Rendering
-* List Rendering
-* API Integration
-* React Router
-* Component Reusability
-
-## 🧪 Available Scripts
-
-### Start Development Server
-
-```bash
-npm start
-```
-
-Runs the application in development mode.
-
-### Run Tests
-
-```bash
-npm test
-```
-
-Launches the test runner in interactive watch mode.
-
-### Create Production Build
-
-```bash
-npm run build
-```
-
-Creates an optimized production build inside the `build` directory.
-
-### Eject
-
-```bash
-npm run eject
-```
-
-> **Note:** Ejecting is irreversible. It is generally not required for this project.
-
-## 📸 Screenshots
-
-Add screenshots of your application here.
-
-For example:
-
-```markdown
-![Home Page](./screenshots/home.png)
-
-![Product Details](./screenshots/product-details.png)
-
-![Shopping Cart](./screenshots/cart.png)
-```
-
-Recommended screenshots:
-
-1. Home/Product listing
-2. Product details
-3. Shopping cart
-4. Responsive/mobile view
-
-## 🎯 Project Objective
-
-The objective of this project is to demonstrate practical frontend development skills by building a responsive e-commerce application using **React.js** and integrating a real REST API.
-
-The project demonstrates:
-
-* React.js development
-* REST API integration
-* Dynamic product rendering
-* Shopping cart functionality
-* State management
-* Bootstrap responsive UI
-* Component-based architecture
-* Client-side routing
-* Git and GitHub workflow
-
-## 🔮 Future Enhancements
-
-Possible future improvements include:
-
-* User registration and login
-* Product search
-* Category filtering
-* Backend integration
-* User profile management
-* Product reviews and ratings
-* Deployment to a cloud platform
-
-## 👨‍💻 Author
-
-**Rakesh Godumala**
-
-Frontend / Full Stack Web Developer
-
-### Technologies
-
-`React.js` `JavaScript` `Bootstrap` `HTML5` `CSS3` `REST API`
-
-## ⭐ Support
-
-If you find this project useful, consider giving the repository a ⭐ on GitHub.
+**Rakesh Godumala**  
+GitHub: [@Rakeshgodumala](https://github.com/Rakeshgodumala)
